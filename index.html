@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>300s Chat</title>
+<style>
+body{background:#0f0f0f;color:white;text-align:center;font-family:sans-serif}
+button{padding:10px;margin:10px;border-radius:6px;border:none}
+.green{background:#00c853}
+.red{background:#ff1744}
+video{width:200px}
+</style>
+</head>
+<body>
+
+<h1>300 Second Random Chat</h1>
+
+<button onclick="login()">Login (Demo)</button>
+<button onclick="locationOn()">Enable Location</button>
+<br>
+<button class="green" onclick="join()">Join Chat</button>
+
+<h2 id="timer"></h2>
+
+<div>
+<video id="local" autoplay muted></video>
+<video id="remote" autoplay></video>
+</div>
+
+<div id="actions" style="display:none">
+<button class="green">Talk More</button>
+<button class="red">Change</button>
+</div>
+
+<div>
+<button onclick="sendEmoji('😀')">😀</button>
+<button onclick="sendEmoji('😂')">😂</button>
+<button onclick="sendEmoji('😍')">😍</button>
+<button onclick="sendEmoji('😡')">😡</button>
+</div>
+
+<script>
+let time=300,interval;
+
+function login(){
+ alert("Integrate Firebase here");
+}
+
+function locationOn(){
+ navigator.geolocation.getCurrentPosition(()=>alert("Location Enabled"));
+}
+
+function join(){
+ startTimer();
+}
+
+function startTimer(){
+ interval=setInterval(()=>{
+  time--;
+  document.getElementById("timer").innerText=time;
+  if(time<=0){
+   clearInterval(interval);
+   document.getElementById("actions").style.display="block";
+  }
+ },1000);
+}
+
+function sendEmoji(e){
+ console.log("emoji:",e);
+}
+
+// Block links + abuse filter
+function filter(msg){
+ let bad=["fuck","sex"];
+ if(msg.includes("http")) return "";
+ if(bad.some(w=>msg.includes(w))) return "***";
+ return msg;
+}
+</script>
+
+</body>
+</html>

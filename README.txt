@@ -1,0 +1,1 @@
+Full advanced starter with structure. Configure Firebase & TURN server before production.
